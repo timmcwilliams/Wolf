@@ -61,6 +61,7 @@
   table.rev th { text-align: left; font-weight: 700; color: #333; font-size: 17px; padding: 6px 2px; }
   table.rev td { padding: 6px 2px; border-top: 1px solid #dde3da; }
   .trash { background: #f3f6f0; border: 1px solid #dde3da; border-radius: 12px; padding: 12px; margin-bottom: 12px; font-size: 21px; }
+  button.startover { background: #fbe6e2; border-color: #e3b3a9; color: #7a1a08; font-weight: 700; margin-top: 4px; }
   .trash button.chip { width: auto; display: inline-block; margin: 0 8px 8px 0; min-height: 54px; }
 </style>
 </head>
@@ -252,6 +253,22 @@ function draw() {
   if (players.length > 0 && holes.length > 0) {
     document.getElementById("app").insertAdjacentHTML("beforeend", historyHTML());
   }
+  // Start Over — always at the bottom once a round has begun (or during tee order)
+  if (players.length > 0 || roster !== null) {
+    document.getElementById("app").insertAdjacentHTML("beforeend",
+      '<button class="small startover" onclick="startOver()">↺ Start over</button>');
+  }
+}
+
+// Wipe the round and go back to the names screen (names, handicaps and stakes are kept)
+function startOver() {
+  let msg = holes.length > 0
+    ? "Start over? This erases all " + holes.length + " hole(s) played and the money. It can't be undone."
+    : "Start over and go back to the names screen?";
+  if (!confirm(msg)) return;
+  document.getElementById("sub").textContent = "River Oaks CC";
+  newGame();
+  window.scrollTo(0, 0);
 }
 
 // =====================================================
