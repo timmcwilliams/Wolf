@@ -86,7 +86,7 @@ const HOLE_HCP = [13, 3, 7, 11, 1, 15, 5, 17, 9,  12, 4, 10, 18, 16, 6, 2, 14, 8
 let stakes = { hole: 2, trash: 1 };   // $2 hole bet, $1 trash (your usual game)
 function TWO_MAN_WIN()   { return stakes.hole * 1.5; }  // $2 -> $3
 function THREE_MAN_WIN() { return stakes.hole; }        // $2
-function LONE_WOLF()     { return TWO_MAN_WIN() * 4; }  // 2-man rate from each of the other 4: $3 x 4 = $12
+function LONE_WOLF()     { return stakes.hole * 4; }    // hole bet from each of the other 4: $2 x 4 = $8
 function TRASH_TWO()     { return stakes.trash * 1.5; } // $1 -> $1.50
 function TRASH_THREE()   { return stakes.trash; }       // $1
 function TRASH_LONE()    { return stakes.trash; }       // $1 between Wolf and each player
