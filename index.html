@@ -327,7 +327,7 @@ function drawMain() {
       '<p class="muted">Names and handicaps, in any order.</p>';
     for (let n = 1; n <= 5; n++) {
       html += '<div class="setup-row"><input class="name" id="p' + n + '" placeholder="Player ' + n + '" value="' + last.names[n-1] + '">' +
-              '<input class="hcp" id="h' + n + '" type="number" inputmode="numeric" placeholder="Hcp" value="' + last.hcps[n-1] + '"></div>';
+              '<input class="hcp" id="h' + n + '" type="number" inputmode="decimal" step="0.1" placeholder="Hcp" value="' + last.hcps[n-1] + '"></div>';
     }
     let st = last.stakes || stakes;
     html += '<h2 style="margin-top:16px">Stakes</h2>' +
@@ -508,7 +508,7 @@ function toOrder() {
   stakes = readStakes();
   roster = {
     names: [1,2,3,4,5].map(n => document.getElementById("p" + n).value.trim() || ("Player " + n)),
-    hcps:  [1,2,3,4,5].map(n => parseInt(document.getElementById("h" + n).value) || 0)
+    hcps:  [1,2,3,4,5].map(n => parseFloat(document.getElementById("h" + n).value) || 0)
   };
   try { localStorage.setItem("wolfRoster", JSON.stringify({ names: roster.names, hcps: roster.hcps, stakes: stakes })); } catch (e) {}
   tossOrder = [];
