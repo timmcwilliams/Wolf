@@ -123,8 +123,11 @@ function save() {
 //  HANDICAP STROKES — everyone plays off the lowest handicap
 // =====================================================
 function strokesOn(player, holeIndex) {
-  let low = Math.min(...hcps);
-  let diff = hcps[player] - low;               // strokes this player gets for the round
+  // Handicaps can have a decimal (e.g. 12.4); each is rounded to the nearest
+  // whole number (12.4 -> 12, 12.5 -> 13) before strokes are figured
+  let whole = hcps.map(h => Math.round(h));
+  let low = Math.min(...whole);
+  let diff = whole[player] - low;              // strokes this player gets for the round
   let strokes = Math.floor(diff / 18);         // a stroke on every hole for each full 18
   if (HOLE_HCP[holeIndex] <= diff % 18) strokes++;  // plus one on the hardest holes
   return strokes;
