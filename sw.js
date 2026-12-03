@@ -1,5 +1,5 @@
 // Keeps a copy of the app on the phone so it opens with no signal.
-const CACHE = "wolf-v5";
+const CACHE = "wolf-v6";
 const FILES = ["./", "index.html", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
